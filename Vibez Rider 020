@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MotoUnity Brotherhood — Riders Hub, Group Rides & WhatsApp Gate</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Chakra Petch"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            asphalt: '#0B0D10',
+            surface: '#14181F',
+            elevated: '#1C222B',
+            borderDark: '#2A323F',
+            ember: '#FF5500',
+            emberHover: '#E04800',
+            volt: '#00E676',
+            whatsapp: '#25D366',
+            whatsappDark: '#128C7E',
+            plateYellow: '#FACC15',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0B0D10;
+      color: #F3F4F6;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(255, 85, 0, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 90%, rgba(37, 211, 102, 0.06), transparent 35%);
+      min-height: 100vh;
+    }
+
+    /* Authentic Kenyan / East African Number Plate Badge */
+    .kenya-plate {
+      background: linear-gradient(180deg, #FDE047 0%, #FACC15 100%);
+      color: #0F172A;
+      border: 2.5px solid #0F172A;
+      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.45), 0 4px 12px rgba(0, 0, 0, 0.45);
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .kenya-plate-white {
+      background: linear-gradient(180deg, #FFFFFF 0%, #E5E7EB 100%);
+      color: #0F172A;
+      border: 2.5px solid #0F172A;
+      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.8), 0 4px 12px rgba(0, 0, 0, 0.45);
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .carbon-card {
+      background: linear-gradient(145deg, #161B22 0%, #11151B 100%);
+      border: 1px solid #262E3B;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0B0D10; }
+    ::-webkit-scrollbar-thumb { background: #2A323F; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FF5500; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-ember selection:text-white">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: GATEKEEPER ONBOARDING & VERIFICATION SCREEN                   -->
+  <!-- ===================================================================== -->
+  <div id="gatekeeper-view" class="min-h-screen flex flex-col justify-between py-6 px-4 sm:px-6 lg:px-8">
+    <!-- Top Brand Strip -->
+    <header class="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-ember flex items-center justify-center shadow-lg shadow-ember/25">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 6h2l3 7.5M12 17.5V14l-3-3 4-3 2 3h3"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-bold text-xl tracking-wide uppercase text-white block leading-none">MotoUnity</span>
+          <span class="text-xs text-gray-400 tracking-wider uppercase">Brotherhood &amp; Riders Hub</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs font-medium bg-surface border border-borderDark px-3.5 py-2 rounded-full text-gray-300">
+        <span class="w-2 h-2 rounded-full bg-whatsapp animate-pulse"></span>
+        <span>WhatsApp Gatekeeper Active • Plate &amp; Bike Verified</span>
+      </div>
+    </header>
+
+    <!-- Main Gatekeeper Grid -->
+    <main class="max-w-6xl w-full mx-auto my-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Left Pitch & Live Plate Preview -->
+      <div class="lg:col-span-6 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ember/15 border border-ember/30 text-ember text-xs font-semibold uppercase tracking-wider">
+          <span>Ride Together • Share Ideas • Stand United</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-white leading-[1.08]">
+          One Road.<br />
+          <span class="text-ember">Every Machine.</span><br />
+          Zero Riders Left Behind.
+        </h1>
+
+        <p class="text-gray-300 text-base sm:text-lg leading-relaxed max-w-xl">
+          Whether you ride a <strong class="text-white">Boxer</strong>, <strong class="text-volt">Spiro EV</strong>, <strong class="text-white">Skygo</strong>, <strong class="text-white">TVS</strong>, or <strong class="text-white">Honda</strong>—register your bike type and number plate to unlock our verified WhatsApp Brotherhood, weekend convoy rides, mechanical hacks, and roadside SOS support.
+        </p>
+
+        <!-- Live Dynamic Plate Preview Card -->
+        <div class="carbon-card rounded-2xl p-5 max-w-md border-l-4 border-l-ember shadow-xl">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs uppercase tracking-widest text-gray-400 font-semibold">Live Rider Pass Preview</span>
+            <span id="preview-ev-tag" class="hidden text-[11px] font-bold px-2 py-0.5 rounded bg-volt/20 text-volt border border-volt/30">⚡ ELECTRIC</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div id="preview-handle" class="font-display font-bold text-lg text-white">Rider Handle</div>
+              <div id="preview-bike" class="text-sm text-ember font-semibold">Boxer BM150</div>
+              <div id="preview-chapter" class="text-xs text-gray-400 mt-0.5">Nairobi Central Chapter</div>
+            </div>
+            <div id="preview-plate-box" class="kenya-plate px-4 py-2 rounded-lg text-center">
+              <div class="text-[9px] font-extrabold tracking-widest opacity-75 leading-none mb-0.5">KENYA • VERIFIED</div>
+              <div id="preview-plate-text" class="text-lg sm:text-xl font-extrabold leading-none">KMGE 412T</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Pillars -->
+        <div class="grid grid-cols-3 gap-3 pt-2 max-w-xl">
+          <div class="bg-surface/80 border border-borderDark rounded-xl p-3">
+            <div class="text-whatsapp font-display font-bold text-lg">WhatsApp</div>
+            <div class="text-xs text-gray-400">Plate-verified group access</div>
+          </div>
+          <div class="bg-surface/80 border border-borderDark rounded-xl p-3">
+            <div class="text-ember font-display font-bold text-lg">Convoys</div>
+            <div class="text-xs text-gray-400">Weekend &amp; charity rides</div>
+          </div>
+          <div class="bg-surface/80 border border-borderDark rounded-xl p-3">
+            <div class="text-volt font-display font-bold text-lg">24/7 SOS</div>
+            <div class="text-xs text-gray-400">Roadside &amp; welfare backup</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Gatekeeper Registration / Login Card -->
+      <div class="lg:col-span-6">
+        <div class="carbon-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <!-- Auth Mode Tabs -->
+          <div class="flex rounded-xl bg-asphalt p-1 border border-borderDark mb-6">
+            <button type="button" id="tab-join-btn" onclick="switchAuthTab('join')" class="flex-1 py-2.5 text-sm font-bold rounded-lg bg-ember text-white transition">
+              Join With Bike &amp; Plate
+            </button>
+            <button type="button" id="tab-login-btn" onclick="switchAuthTab('login')" class="flex-1 py-2.5 text-sm font-semibold rounded-lg text-gray-400 hover:text-white transition">
+              Returning Rider Login
+            </button>
+          </div>
+
+          <!-- JOIN FORM -->
+          <form id="join-form" onsubmit="handleJoinSubmit(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Rider Name / Handle *</label>
+                <input type="text" id="reg-handle" required placeholder="e.g. Kamau_Rider" oninput="updateLivePreview()"
+                  class="w-full bg-asphalt border border-borderDark focus:border-ember rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">WhatsApp Phone *</label>
+                <input type="tel" id="reg-phone" required placeholder="e.g. +254 712 345 678"
+                  class="w-full bg-asphalt border border-borderDark focus:border-ember rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Bike Type / Make *</label>
+                <select id="reg-bike-type" onchange="handleBikeTypeChange(); updateLivePreview();"
+                  class="w-full bg-asphalt border border-borderDark focus:border-ember rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition">
+                  <option value="Boxer BM150">Boxer BM150 / BM100</option>
+                  <option value="Spiro EV (Electric)">Spiro EV (Electric)</option>
+                  <option value="Skygo 150">Skygo 150 / Skygo Cruiser</option>
+                  <option value="TVS HLX 150">TVS HLX 150 / Apache</option>
+                  <option value="Honda Ace 125">Honda Ace 125 / CB125F</option>
+                  <option value="Roam Air EV">Roam Air EV (Electric)</option>
+                  <option value="Captain 150">Captain 150</option>
+                  <option value="Yamaha / Suzuki">Yamaha / Suzuki</option>
+                  <option value="Custom">Other / Custom Bike...</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Number Plate *</label>
+                <input type="text" id="reg-plate" required maxlength="10" placeholder="KMGE 412T" oninput="formatPlateInput(this); updateLivePreview();"
+                  class="w-full bg-asphalt border-2 border-plateYellow/60 focus:border-plateYellow rounded-xl px-3.5 py-2 text-sm font-mono font-bold uppercase tracking-wider text-plateYellow outline-none transition" />
+              </div>
+            </div>
+
+            <!-- Custom Bike Name Field (Hidden unless Custom selected) -->
+            <div id="custom-bike-wrapper" class="hidden">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Specify Your Bike Make &amp; Model *</label>
+              <input type="text" id="reg-custom-bike" placeholder="e.g. Lifan 150 or Haojue Express" oninput="updateLivePreview()"
+                class="w-full bg-asphalt border border-borderDark focus:border-ember rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Home Stage / County *</label>
+                <input type="text" id="reg-chapter" required value="Nairobi Central" placeholder="e.g. Thika Road, Mombasa, Kisumu" oninput="updateLivePreview()"
+                  class="w-full bg-asphalt border border-borderDark focus:border-ember rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Plate Color Style</label>
+                <select id="reg-plate-style" onchange="updateLivePreview()"
+                  class="w-full bg-asphalt border border-borderDark focus:border-ember rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition">
+                  <option value="yellow">Yellow Plate (Standard Commercial/Boda)</option>
+                  <option value="white">White Plate (Private / Personal)</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="flex items-start gap-2.5 pt-1 cursor-pointer">
+              <input type="checkbox" id="reg-pledge" required checked class="mt-1 accent-ember rounded" />
+              <span class="text-xs text-gray-300 leading-relaxed">
+                I confirm this number plate belongs to my bike and I pledge to uphold brotherhood safety, respect traffic rules, and support fellow riders on the road.
+              </span>
+            </label>
+
+            <button type="submit"
+              class="w-full py-3.5 px-5 rounded-xl bg-ember hover:bg-emberHover text-white font-display font-bold text-base uppercase tracking-wider shadow-lg shadow-ember/25 transition flex items-center justify-center gap-2">
+              <span>Verify Plate &amp; Unlock WhatsApp Hub</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </form>
+
+          <!-- RETURNING RIDER LOGIN FORM -->
+          <form id="login-form" onsubmit="handleLoginSubmit(event)" class="hidden space-y-4">
+            <p class="text-sm text-gray-300">Enter your registered number plate to jump back into the brotherhood hub.</p>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Registered Number Plate *</label>
+              <input type="text" id="login-plate" required placeholder="e.g. KMGE 412T" oninput="formatPlateInput(this)"
+                class="w-full bg-asphalt border-2 border-borderDark focus:border-ember rounded-xl px-4 py-3 text-base font-mono font-bold uppercase tracking-wider text-white outline-none transition" />
+            </div>
+            <button type="submit"
+              class="w-full py-3.5 px-5 rounded-xl bg-ember hover:bg-emberHover text-white font-display font-bold text-base uppercase tracking-wider transition">
+              Enter Brotherhood Hub
+            </button>
+          </form>
+
+          <!-- Quick Demo Rider Login -->
+          <div class="mt-5 pt-4 border-t border-borderDark flex flex-col sm:flex-row items-center justify-between gap-3">
+            <span class="text-xs text-gray-400">Want to preview the community first?</span>
+            <button type="button" onclick="demoQuickLogin()"
+              class="text-xs font-bold px-3.5 py-2 rounded-lg bg-elevated hover:bg-borderDark text-volt border border-volt/30 transition">
+              ⚡ Instant Demo Rider (Spiro EV • KMFX 809E)
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="max-w-6xl w-full mx-auto text-center text-xs text-gray-500">
+      MotoUnity Brotherhood • Built for Boda, EV &amp; Touring Riders • Always Wear Your Helmet
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: MAIN BROTHERHOOD HUB DASHBOARD                                -->
+  <!-- ===================================================================== -->
+  <div id="hub-view" class="hidden min-h-screen flex flex-col">
+
+    <!-- Top Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-asphalt/95 backdrop-blur-md border-b border-borderDark">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-ember flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 6h2l3 7.5M12 17.5V14l-3-3 4-3 2 3h3"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-bold text-lg uppercase tracking-wide text-white leading-none block">MotoUnity</span>
+            <span class="text-[10px] text-whatsapp font-semibold uppercase tracking-wider">Verified Brotherhood</span>
+          </div>
+        </div>
+
+        <!-- Active Rider Bike & Plate Switcher -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="hidden md:flex flex-col text-right">
+            <span id="nav-rider-handle" class="text-xs font-bold text-white"></span>
+            <span id="nav-rider-bike" class="text-[11px] text-ember font-medium"></span>
+          </div>
+
+          <!-- Active Plate Badge -->
+          <button onclick="openGarageModal()" title="Manage or Switch Your Bikes"
+            class="kenya-plate px-2.5 py-1 rounded text-xs sm:text-sm font-extrabold flex items-center gap-1.5 hover:scale-105 transition">
+            <span id="nav-active-plate">KMGE 412T</span>
+            <svg class="w-3.5 h-3.5 opacity-75" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <button onclick="openGarageModal()"
+            class="px-3 py-1.5 rounded-lg bg-elevated hover:bg-borderDark border border-borderDark text-xs font-semibold text-gray-200 transition">
+            + Bike
+          </button>
+
+          <button onclick="logoutRider()" title="Switch Rider / Sign Out"
+            class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-elevated transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-Navigation Tabs -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto border-t border-borderDark/60">
+        <button onclick="switchHubTab('whatsapp')" id="nav-tab-whatsapp"
+          class="hub-tab active-hub-tab px-4 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider border-b-2 border-whatsapp text-whatsapp whitespace-nowrap flex items-center gap-2">
+          <span>💬 WhatsApp &amp; Roster</span>
+        </button>
+        <button onclick="switchHubTab('rides')" id="nav-tab-rides"
+          class="hub-tab px-4 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider border-b-2 border-transparent text-gray-400 hover
